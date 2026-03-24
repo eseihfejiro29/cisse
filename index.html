@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cisse Law Firm – Justice. Integrity. Excellence.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   THEME VARIABLES
+════════════════════════════════════════ */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --transition-theme: background 0.4s, color 0.4s, border-color 0.4s;
+}
+
+[data-theme="dark"] {
+  --bg:       #0A0A0A;
+  --bg2:      #111111;
+  --bg3:      #1A1A1A;
+  --bg4:      #242424;
+  --text:     #E8E0D0;
+  --text-muted: #9A8F7E;
+  --heading:  #FAF7F2;
+  --nav-bg:   rgba(10,10,10,0.93);
+  --hero-r:   linear-gradient(135deg,#1a1208 0%,#2a1f0a 40%,#0d0d0d 100%);
+  --card-border: rgba(201,168,76,0.15);
+  --input-bg: #1A1A1A;
+  --mobile-menu-bg: #0e0e0e;
+  --strip-hover: rgba(201,168,76,0.05);
+  --pattern-opacity: 0.03;
+  --scales-opacity: 0.12;
+  --area-num-opacity: 0.08;
+}
+
+[data-theme="light"] {
+  --bg:       #F5F0E8;
+  --bg2:      #EDE8DC;
+  --bg3:      #E5DFD1;
+  --bg4:      #DDD6C6;
+  --text:     #2A2216;
+  --text-muted: #7A6F5E;
+  --heading:  #1A1208;
+  --nav-bg:   rgba(245,240,232,0.96);
+  --hero-r:   linear-gradient(135deg,#e8dcc8 0%,#d4c49a 40%,#c8bfa8 100%);
+  --card-border: rgba(139,100,20,0.2);
+  --input-bg: #EDE8DC;
+  --mobile-menu-bg: #EDE8DC;
+  --strip-hover: rgba(139,100,20,0.06);
+  --pattern-opacity: 0.06;
+  --scales-opacity: 0.18;
+  --area-num-opacity: 0.12;
+}
+
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Archivo',sans-serif;
+  background:var(--bg); color:var(--text);
+  overflow-x:hidden; transition:var(--transition-theme);
+}
+
+/* ════════════════════════════════════════
+   PAGE SYSTEM
+════════════════════════════════════════ */
+.page { display:none; min-height:100vh; }
+.page.active { display:block; }
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 60px; height:80px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--card-border);
+  transition:var(--transition-theme);
+}
+
+.nav-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:600; letter-spacing:2px;
+  color:var(--gold); cursor:pointer; text-transform:uppercase; white-space:nowrap;
+}
+.nav-logo span { color:var(--text); font-weight:300; transition:color 0.4s; }
+
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a {
+  font-size:11px; font-weight:500; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--text-muted);
+  text-decoration:none; transition:color 0.3s; cursor:pointer;
+}
+.nav-links a:hover,.nav-links a.active { color:var(--gold); }
+
+.nav-right { display:flex; align-items:center; gap:12px; }
+
+/* ── Theme Toggle ── */
+.theme-toggle-wrap { display:flex; align-items:center; gap:8px; }
+.theme-label {
+  font-size:9px; font-weight:600; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--text-muted); white-space:nowrap;
+}
+.theme-toggle {
+  width:44px; height:24px; background:var(--bg3);
+  border:1px solid var(--card-border); border-radius:12px;
+  cursor:pointer; position:relative;
+  transition:background 0.4s, border-color 0.4s; flex-shrink:0;
+}
+.theme-toggle::before {
+  content:''; position:absolute; top:3px; left:3px;
+  width:16px; height:16px; border-radius:50%; background:var(--gold);
+  transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"] .theme-toggle::before { transform:translateX(20px); }
+
+/* ── CTA ── */
+.nav-cta {
+  background:transparent; border:1px solid var(--gold);
+  color:var(--gold); font-family:'Archivo',sans-serif;
+  font-size:10px; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; padding:10px 24px;
+  cursor:pointer; transition:all 0.3s; white-space:nowrap;
+}
+.nav-cta:hover { background:var(--gold); color:var(--bg); }
+
+/* ── Hamburger ── */
+.hamburger {
+  display:none; flex-direction:column; justify-content:center;
+  gap:5px; cursor:pointer; padding:4px; background:none; border:none;
+}
+.hamburger span {
+  display:block; width:24px; height:2px;
+  background:var(--text); border-radius:2px;
+  transition:transform 0.35s, opacity 0.3s, background 0.4s;
+}
+.hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile Drawer ── */
+.mobile-menu {
+  display:none; position:fixed; top:80px; left:0; right:0; z-index:190;
+  background:var(--mobile-menu-bg);
+  border-bottom:1px solid var(--card-border);
+  max-height:0; overflow:hidden;
+  transition:max-height 0.4s cubic-bezier(.4,0,.2,1);
+}
+.mobile-menu.open { max-height:500px; }
+.mobile-menu nav-inner { display:flex; flex-direction:column; }
+.mobile-menu ul { list-style:none; }
+.mobile-menu ul li { border-bottom:1px solid var(--card-border); }
+.mobile-menu ul li:last-child { border-bottom:none; }
+.mobile-menu ul li a {
+  display:block; padding:16px 28px;
+  font-size:12px; font-weight:500; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--text-muted);
+  text-decoration:none; cursor:pointer;
+  transition:color 0.3s, background 0.3s;
+}
+.mobile-menu ul li a:hover,
+.mobile-menu ul li a.active { color:var(--gold); background:var(--strip-hover); }
+.mobile-footer-bar {
+  padding:18px 28px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  border-top:1px solid var(--card-border);
+}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero {
+  min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
+  position:relative; overflow:hidden;
+}
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding:120px 60px 80px; position:relative; z-index:2;
+}
+.hero-eyebrow {
+  font-size:10px; font-weight:600; letter-spacing:4px;
+  text-transform:uppercase; color:var(--gold);
+  margin-bottom:28px; display:flex; align-items:center; gap:16px;
+}
+.hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,6vw,86px); font-weight:300;
+  line-height:1.05; color:var(--heading); margin-bottom:32px; transition:color 0.4s;
+}
+.hero-title em { font-style:italic; color:var(--gold); }
+.hero-desc {
+  font-size:15px; font-weight:300; line-height:1.8;
+  color:var(--text-muted); max-width:440px; margin-bottom:52px;
+}
+.hero-btns { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+
+.btn-primary {
+  background:var(--gold); color:var(--bg); border:none;
+  font-family:'Archivo',sans-serif; font-size:10px; font-weight:700;
+  letter-spacing:2.5px; text-transform:uppercase; padding:16px 36px;
+  cursor:pointer; transition:all 0.3s;
+}
+.btn-primary:hover { background:var(--gold-light); }
+.btn-ghost {
+  background:transparent; color:var(--text); border:none;
+  font-family:'Archivo',sans-serif; font-size:10px; font-weight:500;
+  letter-spacing:2px; text-transform:uppercase; padding:16px 0;
+  cursor:pointer; transition:color 0.3s;
+  display:flex; align-items:center; gap:10px; text-decoration:none;
+}
+.btn-ghost:hover { color:var(--gold); }
+.btn-ghost::after { content:'→'; font-size:14px; }
+
+.hero-right { position:relative; overflow:hidden; }
+.hero-img-bg { position:absolute; inset:0; background:var(--hero-r); transition:background 0.4s; }
+.hero-pattern {
+  position:absolute; inset:0; opacity:var(--pattern-opacity);
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 60px,var(--gold) 60px,var(--gold) 61px),
+    repeating-linear-gradient(90deg,transparent,transparent 60px,var(--gold) 60px,var(--gold) 61px);
+}
+.hero-scales {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:320px; height:320px; opacity:var(--scales-opacity);
+}
+.hero-accent-line {
+  position:absolute; bottom:80px; left:60px;
+  font-family:'Cormorant Garamond',serif; font-size:11px;
+  font-weight:300; letter-spacing:3px; color:var(--gold);
+  writing-mode:vertical-lr; text-orientation:mixed; transform:rotate(180deg);
+}
+.hero-stats {
+  position:absolute; bottom:60px; right:60px;
+  display:flex; flex-direction:column; gap:32px;
+}
+.stat { text-align:right; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:var(--gold); line-height:1; }
+.stat-label { font-size:9px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); }
+
+/* ════════════════════════════════════════
+   PRACTICE STRIP
+════════════════════════════════════════ */
+.practice-strip {
+  background:var(--bg3); border-top:1px solid var(--card-border);
+  border-bottom:1px solid var(--card-border); padding:60px;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  transition:var(--transition-theme);
+}
+.strip-item {
+  padding:32px 40px; border-right:1px solid var(--card-border);
+  cursor:pointer; transition:background 0.3s;
+}
+.strip-item:last-child { border-right:none; }
+.strip-item:hover { background:var(--strip-hover); }
+.strip-num { font-family:'Cormorant Garamond',serif; font-size:11px; color:var(--gold); letter-spacing:2px; margin-bottom:16px; }
+.strip-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:var(--heading); margin-bottom:10px; transition:color 0.4s; }
+.strip-desc { font-size:12px; color:var(--text-muted); line-height:1.7; }
+
+/* ════════════════════════════════════════
+   SHARED SECTION STYLES
+════════════════════════════════════════ */
+.section-eyebrow {
+  font-size:10px; font-weight:600; letter-spacing:4px;
+  text-transform:uppercase; color:var(--gold);
+  margin-bottom:24px; display:flex; align-items:center; gap:16px;
+}
+.section-eyebrow::before { content:''; width:40px; height:1px; background:var(--gold); }
+.section-title {
+  font-family:'Cormorant Garamond',serif; font-size:clamp(36px,4vw,54px);
+  font-weight:300; line-height:1.1; color:var(--heading); margin-bottom:28px; transition:color 0.4s;
+}
+.section-title em { font-style:italic; color:var(--gold); }
+.section-body { font-size:14px; font-weight:300; line-height:1.9; color:var(--text-muted); margin-bottom:20px; }
+
+/* ════════════════════════════════════════
+   HOME ABOUT
+════════════════════════════════════════ */
+.home-about {
+  padding:120px 60px; background:var(--bg);
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:100px; align-items:center; transition:var(--transition-theme);
+}
+.about-card {
+  background:var(--bg3); border:1px solid var(--card-border);
+  padding:48px; position:relative; transition:var(--transition-theme);
+}
+.about-card::before {
+  content:'"'; font-family:'Cormorant Garamond',serif; font-size:120px;
+  color:var(--gold); opacity:0.15; position:absolute; top:-20px; left:30px; line-height:1;
+}
+.about-quote {
+  font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300;
+  font-style:italic; line-height:1.6; color:var(--text); margin-bottom:28px; transition:color 0.4s;
+}
+.about-cite { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--gold); }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  background:var(--bg2); border-top:1px solid var(--card-border);
+  padding:60px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px; transition:var(--transition-theme);
+}
+.footer-brand .nav-logo { font-size:20px; margin-bottom:16px; display:block; cursor:default; }
+.footer-brand p { font-size:12px; line-height:1.8; color:var(--text-muted); max-width:280px; }
+.footer-col h4 { font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:10px; }
+.footer-col ul li a { font-size:13px; color:var(--text-muted); text-decoration:none; transition:color 0.3s; cursor:pointer; }
+.footer-col ul li a:hover { color:var(--gold); }
+.footer-bottom {
+  background:var(--bg2); border-top:1px solid rgba(201,168,76,0.08);
+  padding:20px 60px; display:flex; justify-content:space-between; align-items:center;
+  transition:var(--transition-theme);
+}
+.footer-bottom p { font-size:11px; color:var(--text-muted); letter-spacing:0.5px; }
+
+/* ════════════════════════════════════════
+   INNER PAGE HERO
+════════════════════════════════════════ */
+.page-hero {
+  padding:160px 60px 100px;
+  background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);
+  position:relative; overflow:hidden; transition:var(--transition-theme);
+}
+.page-hero-pattern {
+  position:absolute; inset:0; opacity:var(--pattern-opacity);
+  background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);
+  background-size:30px 30px;
+}
+.page-hero-content { position:relative; z-index:2; max-width:700px; }
+
+/* ════════════════════════════════════════
+   TEAM / ABOUT
+════════════════════════════════════════ */
+.team-grid {
+  padding:100px 60px; background:var(--bg);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+  transition:var(--transition-theme);
+}
+.team-card {
+  background:var(--bg3); padding:48px 40px;
+  position:relative; overflow:hidden; transition:background 0.3s;
+}
+.team-card:hover { background:var(--bg4); }
+.team-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:var(--gold); transform:scaleX(0); transition:transform 0.4s;
+}
+.team-card:hover::after { transform:scaleX(1); }
+.team-avatar {
+  width:80px; height:80px; border-radius:50%;
+  background:linear-gradient(135deg,var(--bg4),var(--bg2));
+  border:1px solid rgba(201,168,76,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:28px;
+  color:var(--gold); margin-bottom:24px; transition:var(--transition-theme);
+}
+.team-name { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400; color:var(--heading); margin-bottom:6px; transition:color 0.4s; }
+.team-role { font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+.team-bio { font-size:13px; line-height:1.8; color:var(--text-muted); }
+
+.values-section {
+  padding:100px 60px; background:var(--bg2);
+  border-top:1px solid var(--card-border); transition:var(--transition-theme);
+}
+.values-grid { margin-top:60px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+.value-item { padding:40px; border:1px solid var(--card-border); transition:border-color 0.3s,background 0.4s; }
+.value-item:hover { border-color:var(--gold); }
+.value-icon { font-size:32px; margin-bottom:20px; }
+.value-title { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:400; color:var(--heading); margin-bottom:14px; transition:color 0.4s; }
+.value-text { font-size:13px; line-height:1.8; color:var(--text-muted); }
+
+/* ════════════════════════════════════════
+   PRACTICE AREAS
+════════════════════════════════════════ */
+.areas-grid {
+  padding:100px 60px; background:var(--bg);
+  display:grid; grid-template-columns:repeat(2,1fr); gap:2px;
+  transition:var(--transition-theme);
+}
+.area-card {
+  background:var(--bg3); padding:60px 56px;
+  position:relative; overflow:hidden; cursor:pointer; transition:background 0.3s;
+}
+.area-card:hover { background:var(--bg4); }
+.area-number {
+  font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:300;
+  color:var(--gold); opacity:var(--area-num-opacity);
+  position:absolute; top:20px; right:30px; line-height:1;
+}
+.area-icon-bar { width:40px; height:2px; background:var(--gold); margin-bottom:28px; }
+.area-title { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:400; color:var(--heading); margin-bottom:18px; transition:color 0.4s; }
+.area-text { font-size:13px; line-height:1.9; color:var(--text-muted); margin-bottom:28px; max-width:400px; }
+.area-list { list-style:none; display:flex; flex-wrap:wrap; gap:8px; }
+.area-list li {
+  font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--gold); background:rgba(201,168,76,0.07);
+  border:1px solid rgba(201,168,76,0.2); padding:6px 14px;
+}
+
+/* ════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════ */
+.contact-layout {
+  padding:100px 60px; background:var(--bg);
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:start; transition:var(--transition-theme);
+}
+.contact-info-blocks { display:flex; flex-direction:column; gap:32px; margin-top:48px; }
+.contact-block { padding:32px; border:1px solid var(--card-border); transition:border-color 0.3s,background 0.4s; }
+.contact-block:hover { border-color:rgba(201,168,76,0.4); }
+.contact-block-label { font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.contact-block-value { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--heading); transition:color 0.4s; }
+.contact-form { display:flex; flex-direction:column; gap:24px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.form-group { display:flex; flex-direction:column; gap:8px; }
+.form-group label { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--text-muted); }
+.form-group input,.form-group select,.form-group textarea {
+  background:var(--input-bg); border:1px solid var(--card-border);
+  color:var(--text); font-family:'Archivo',sans-serif; font-size:13px;
+  padding:14px 18px; outline:none;
+  transition:border-color 0.3s,background 0.4s,color 0.4s; resize:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--gold); }
+.form-group select { appearance:none; cursor:pointer; }
+.form-group textarea { height:140px; }
+.form-submit {
+  background:var(--gold); color:var(--bg); border:none;
+  font-family:'Archivo',sans-serif; font-size:10px; font-weight:700;
+  letter-spacing:2.5px; text-transform:uppercase; padding:18px 48px;
+  cursor:pointer; transition:all 0.3s; align-self:flex-start; margin-top:8px;
+}
+.form-submit:hover { background:var(--gold-light); }
+
+/* ════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.page.active .hero-eyebrow      { animation:fadeUp 0.7s 0.10s both; }
+.page.active .hero-title        { animation:fadeUp 0.7s 0.25s both; }
+.page.active .hero-desc         { animation:fadeUp 0.7s 0.40s both; }
+.page.active .hero-btns         { animation:fadeUp 0.7s 0.55s both; }
+.page.active .page-hero-content { animation:fadeUp 0.7s 0.20s both; }
+
+/* ════════════════════════════════════════
+   RESPONSIVE — TABLET
+════════════════════════════════════════ */
+@media (max-width:1024px) {
+  .team-grid { grid-template-columns:1fr 1fr; }
+  footer { grid-template-columns:1fr 1fr; }
+  .home-about { gap:50px; }
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — MOBILE ≤768px
+════════════════════════════════════════ */
+@media (max-width:768px) {
+  nav { padding:0 20px; height:68px; }
+  .nav-links { display:none; }
+  .nav-cta { display:none; }
+  .theme-label { display:none; }
+  .hamburger { display:flex; }
+  .mobile-menu { display:block; top:68px; }
+
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:100px 24px 60px; }
+  .hero-btns { flex-direction:column; align-items:flex-start; }
+
+  .practice-strip { grid-template-columns:1fr 1fr; padding:32px 20px; }
+  .strip-item { padding:20px 18px; border-right:none; border-bottom:1px solid var(--card-border); }
+  .strip-item:nth-child(odd) { border-right:1px solid var(--card-border); }
+  .strip-item:nth-child(3),.strip-item:nth-child(4) { border-bottom:none; }
+
+  .home-about { grid-template-columns:1fr; padding:60px 24px; gap:40px; }
+  footer { grid-template-columns:1fr; padding:40px 24px; gap:32px; }
+  .footer-bottom { padding:16px 24px; flex-direction:column; gap:8px; text-align:center; }
+
+  .page-hero { padding:110px 24px 60px; }
+  .team-grid { grid-template-columns:1fr; padding:60px 24px; gap:2px; }
+  .values-section { padding:60px 24px; }
+  .values-grid { grid-template-columns:1fr; gap:20px; }
+  .areas-grid { grid-template-columns:1fr; padding:60px 24px; }
+  .area-card { padding:40px 28px; }
+  .contact-layout { grid-template-columns:1fr; padding:60px 24px; gap:48px; }
+  .form-row { grid-template-columns:1fr; }
+}
+
+@media (max-width:480px) {
+  .practice-strip { grid-template-columns:1fr; }
+  .strip-item { border-right:none !important; border-bottom:1px solid var(--card-border) !important; }
+  .strip-item:last-child { border-bottom:none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">CISSE <span>LAW FIRM</span></div>
+
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')"     id="nav-home"     class="active">Home</a></li>
+    <li><a onclick="showPage('about')"    id="nav-about">About</a></li>
+    <li><a onclick="showPage('practice')" id="nav-practice">Practice Areas</a></li>
+    <li><a onclick="showPage('contact')"  id="nav-contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <!-- Theme Toggle (desktop) -->
+    <div class="theme-toggle-wrap">
+      <span class="theme-label" id="theme-label">Light</span>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Switch light / dark mode"></button>
+    </div>
+    <button class="nav-cta" onclick="showPage('contact')">Free Consultation</button>
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a onclick="showPage('home');closeMenu()"     id="mob-home"     class="active">Home</a></li>
+    <li><a onclick="showPage('about');closeMenu()"    id="mob-about">About Us</a></li>
+    <li><a onclick="showPage('practice');closeMenu()" id="mob-practice">Practice Areas</a></li>
+    <li><a onclick="showPage('contact');closeMenu()"  id="mob-contact">Contact</a></li>
+  </ul>
+  <div class="mobile-footer-bar">
+    <button class="nav-cta" onclick="showPage('contact');closeMenu()">Free Consultation</button>
+    <div class="theme-toggle-wrap">
+      <span class="theme-label" id="mob-theme-label">Light Mode</span>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 1 — HOME
+═══════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Established Excellence in Law</div>
+      <h1 class="hero-title">Your Rights.<br>Our <em>Commitment.</em><br>Proven Results.</h1>
+      <p class="hero-desc">Cisse Law Firm delivers sophisticated legal representation with an unwavering dedication to justice. We combine decades of experience with a personal approach to every case.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Book Consultation</button>
+        <a class="btn-ghost" onclick="showPage('practice')">Our Practice Areas</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-bg"></div>
+      <div class="hero-pattern"></div>
+      <svg class="hero-scales" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="100" y1="20" x2="100" y2="200" stroke="#C9A84C" stroke-width="2"/>
+        <line x1="60"  y1="20" x2="140" y2="20"  stroke="#C9A84C" stroke-width="2"/>
+        <line x1="100" y1="20" x2="50"  y2="80"  stroke="#C9A84C" stroke-width="1.5"/>
+        <line x1="100" y1="20" x2="150" y2="80"  stroke="#C9A84C" stroke-width="1.5"/>
+        <ellipse cx="50"  cy="90" rx="28" ry="14" stroke="#C9A84C" stroke-width="1.5"/>
+        <ellipse cx="150" cy="90" rx="28" ry="14" stroke="#C9A84C" stroke-width="1.5"/>
+        <rect x="85" y="196" width="30" height="6" fill="#C9A84C" rx="1"/>
+        <circle cx="100" cy="20" r="4" fill="#C9A84C"/>
+      </svg>
+      <div class="hero-accent-line">JUSTICE · INTEGRITY · EXCELLENCE</div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Cases Won</div></div>
+        <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="practice-strip">
+    <div class="strip-item" onclick="showPage('practice')"><div class="strip-num">01</div><div class="strip-title">Corporate Law</div><div class="strip-desc">Mergers, acquisitions, and business structuring for enterprises of all sizes.</div></div>
+    <div class="strip-item" onclick="showPage('practice')"><div class="strip-num">02</div><div class="strip-title">Litigation</div><div class="strip-desc">Aggressive courtroom representation backed by meticulous preparation.</div></div>
+    <div class="strip-item" onclick="showPage('practice')"><div class="strip-num">03</div><div class="strip-title">Real Estate</div><div class="strip-desc">Property transactions, disputes, and development counsel.</div></div>
+    <div class="strip-item" onclick="showPage('practice')"><div class="strip-num">04</div><div class="strip-title">Family Law</div><div class="strip-desc">Compassionate guidance through life's most sensitive legal matters.</div></div>
+  </div>
+
+  <section class="home-about">
+    <div>
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-title">A Legacy of <em>Legal Excellence</em></h2>
+      <p class="section-body">Founded on the principles of integrity, diligence, and client-first service, Cisse Law Firm has grown into one of the region's most respected legal practices. We believe every client deserves not just representation, but a true partner in navigating the legal system.</p>
+      <p class="section-body">Our attorneys bring a rare combination of academic rigor and real-world experience, ensuring that whether your matter is complex corporate litigation or a personal family dispute, it receives the same level of dedicated attention.</p>
+      <button class="btn-primary" onclick="showPage('about')" style="margin-top:16px">Meet Our Team</button>
+    </div>
+    <div>
+      <div class="about-card">
+        <p class="about-quote">"We don't just practice law — we pursue justice with every resource at our disposal, and we never stop fighting for the people who trust us."</p>
+        <div class="about-cite">— Maître Cisse, Founding Partner</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand"><span class="nav-logo">CISSE <span>LAW FIRM</span></span><p>Providing sophisticated legal counsel with integrity and dedication. Your trust is our greatest responsibility.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('practice')">Practice Areas</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Practice Areas</h4><ul><li><a onclick="showPage('practice')">Corporate Law</a></li><li><a onclick="showPage('practice')">Litigation</a></li><li><a onclick="showPage('practice')">Real Estate</a></li><li><a onclick="showPage('practice')">Family Law</a></li><li><a onclick="showPage('practice')">Criminal Defense</a></li><li><a onclick="showPage('practice')">Immigration</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a>+234 800 000 0000</a></li><li><a>info@cisselawfirm.com</a></li><li><a>Victoria Island, Lagos</a></li><li><a>Mon–Fri: 8am – 6pm</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Cisse Law Firm. All rights reserved.</p><p>Confidentiality Notice | Privacy Policy | Legal Disclaimer</p></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 2 — ABOUT
+═══════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="page-hero">
+    <div class="page-hero-pattern"></div>
+    <div class="page-hero-content">
+      <div class="section-eyebrow">Our Story</div>
+      <h1 class="section-title">Built on <em>Principle,</em><br>Driven by Purpose</h1>
+      <p class="section-body">For over two decades, Cisse Law Firm has stood as a beacon of legal excellence. Our team of distinguished attorneys brings together expertise across multiple disciplines to deliver comprehensive, results-oriented legal services.</p>
+    </div>
+  </section>
+  <div class="team-grid">
+    <div class="team-card"><div class="team-avatar">AC</div><div class="team-name">Amadou Cisse</div><div class="team-role">Founding & Managing Partner</div><p class="team-bio">Called to the Bar with over 25 years of practice, Maître Cisse specializes in corporate law and complex commercial litigation. He has argued before the Supreme Court on multiple landmark cases and sits on the board of the National Bar Association.</p></div>
+    <div class="team-card"><div class="team-avatar">FC</div><div class="team-name">Fatou Cisse</div><div class="team-role">Senior Partner — Family Law</div><p class="team-bio">A renowned family law practitioner with 18 years of experience, Maître Fatou Cisse is widely regarded for her compassionate yet tenacious approach to custody, divorce, and estate matters. She is a certified mediator and sought-after speaker.</p></div>
+    <div class="team-card"><div class="team-avatar">KB</div><div class="team-name">Kofi Boateng</div><div class="team-role">Partner — Litigation</div><p class="team-bio">With a background in commercial dispute resolution, Maître Boateng has secured favourable judgments in over 300 civil and commercial matters. His meticulous preparation and commanding courtroom presence make him a formidable advocate.</p></div>
+    <div class="team-card"><div class="team-avatar">ID</div><div class="team-name">Isabelle Diallo</div><div class="team-role">Associate — Corporate & Real Estate</div><p class="team-bio">A graduate of the University of Lagos and Lincoln's Inn, Maître Diallo advises corporate clients on mergers, acquisitions, and real property transactions. She is fluent in French, English, and Wolof, serving our francophone client base.</p></div>
+    <div class="team-card"><div class="team-avatar">OM</div><div class="team-name">Oluwaseun Mensah</div><div class="team-role">Associate — Criminal Defense</div><p class="team-bio">A passionate defender of individual rights, Maître Mensah brings energy and precision to every criminal defense mandate. He is trained in forensic analysis and has successfully overturned wrongful convictions at the appellate level.</p></div>
+    <div class="team-card"><div class="team-avatar">AL</div><div class="team-name">Aïssatou Ly</div><div class="team-role">Associate — Immigration Law</div><p class="team-bio">Maître Ly specialises in immigration and asylum law, helping clients navigate the complexities of residency, citizenship, and cross-border legal matters. She has an exceptional track record in humanitarian protection cases.</p></div>
+  </div>
+  <section class="values-section">
+    <div class="section-eyebrow">Our Foundation</div>
+    <h2 class="section-title">The Values That <em>Guide Us</em></h2>
+    <div class="values-grid">
+      <div class="value-item"><div class="value-icon">⚖️</div><div class="value-title">Integrity</div><p class="value-text">We hold ourselves to the highest ethical standards in every matter, every interaction, and every decision. Our reputation is built on honesty and transparency with our clients and the courts.</p></div>
+      <div class="value-item"><div class="value-icon">🎯</div><div class="value-title">Excellence</div><p class="value-text">We pursue mastery in all areas of our practice. Our attorneys engage in continuous education and stay at the forefront of legal developments to deliver the sharpest counsel possible.</p></div>
+      <div class="value-item"><div class="value-icon">🤝</div><div class="value-title">Client-First</div><p class="value-text">Your goals are our north star. We invest time understanding your unique situation and tailor our strategy to your specific needs, ensuring you always feel informed and empowered.</p></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-brand"><span class="nav-logo">CISSE <span>LAW FIRM</span></span><p>Providing sophisticated legal counsel with integrity and dedication.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('practice')">Practice Areas</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Practice Areas</h4><ul><li><a onclick="showPage('practice')">Corporate Law</a></li><li><a onclick="showPage('practice')">Litigation</a></li><li><a onclick="showPage('practice')">Real Estate</a></li><li><a onclick="showPage('practice')">Family Law</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a>+234 800 000 0000</a></li><li><a>info@cisselawfirm.com</a></li><li><a>Victoria Island, Lagos</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Cisse Law Firm. All rights reserved.</p><p>Privacy Policy | Legal Disclaimer</p></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 3 — PRACTICE AREAS
+═══════════════════════════════════ -->
+<div class="page" id="page-practice">
+  <section class="page-hero">
+    <div class="page-hero-pattern"></div>
+    <div class="page-hero-content">
+      <div class="section-eyebrow">What We Do</div>
+      <h1 class="section-title">Comprehensive Legal <em>Practice</em></h1>
+      <p class="section-body">From boardroom to courtroom, our practice spans the full spectrum of legal services. Each area is handled by attorneys who have dedicated their careers to mastering that domain.</p>
+    </div>
+  </section>
+  <div class="areas-grid">
+    <div class="area-card"><div class="area-number">01</div><div class="area-icon-bar"></div><div class="area-title">Corporate & Commercial Law</div><p class="area-text">We advise businesses at every stage — from incorporation and governance to complex mergers and acquisitions. Our corporate team serves multinational companies, SMEs, and emerging start-ups with tailored counsel that protects their interests and accelerates growth.</p><ul class="area-list"><li>Mergers & Acquisitions</li><li>Company Formation</li><li>Contract Drafting</li><li>Corporate Governance</li><li>Due Diligence</li></ul></div>
+    <div class="area-card"><div class="area-number">02</div><div class="area-icon-bar"></div><div class="area-title">Civil & Commercial Litigation</div><p class="area-text">When disputes escalate, you need litigators who are fearless and prepared. Our litigation team handles matters in all courts, from Magistrate to Supreme, with a track record that speaks for itself. We negotiate hard, and when needed, we fight harder.</p><ul class="area-list"><li>Commercial Disputes</li><li>Contract Enforcement</li><li>Debt Recovery</li><li>Appeals</li><li>Arbitration</li></ul></div>
+    <div class="area-card"><div class="area-number">03</div><div class="area-icon-bar"></div><div class="area-title">Real Estate & Property Law</div><p class="area-text">Property transactions involve significant risk. Our real estate practice handles all aspects of residential and commercial property law — from title verification and conveyancing to landlord-tenant disputes and land acquisition for development projects.</p><ul class="area-list"><li>Conveyancing</li><li>Title Searches</li><li>Lease Agreements</li><li>Property Disputes</li><li>Development Counsel</li></ul></div>
+    <div class="area-card"><div class="area-number">04</div><div class="area-icon-bar"></div><div class="area-title">Family Law & Estates</div><p class="area-text">Family matters require sensitivity alongside legal precision. We guide clients through divorce, child custody, adoption, and estate planning with a compassionate, solutions-focused approach that prioritises the wellbeing of all parties, especially children.</p><ul class="area-list"><li>Divorce & Separation</li><li>Child Custody</li><li>Wills & Probate</li><li>Adoption</li><li>Spousal Support</li></ul></div>
+    <div class="area-card"><div class="area-number">05</div><div class="area-icon-bar"></div><div class="area-title">Criminal Defense</div><p class="area-text">Every accused person deserves rigorous, expert defense. Our criminal practice handles matters ranging from white-collar crime and financial fraud to serious offences at the High Court. We scrutinise every element of the prosecution's case to protect your freedom and reputation.</p><ul class="area-list"><li>White-Collar Crime</li><li>Fraud Defense</li><li>Bail Applications</li><li>Appeals</li><li>EFCC/ICPC Matters</li></ul></div>
+    <div class="area-card"><div class="area-number">06</div><div class="area-icon-bar"></div><div class="area-title">Immigration & Nationality</div><p class="area-text">Cross-border mobility and residency status are increasingly complex. We assist individuals and corporations with work permits, permanent residency applications, citizenship proceedings, deportation defense, and business immigration for expatriate employees.</p><ul class="area-list"><li>Work Permits</li><li>Residency Applications</li><li>Citizenship</li><li>Deportation Defense</li><li>Business Immigration</li></ul></div>
+  </div>
+  <footer>
+    <div class="footer-brand"><span class="nav-logo">CISSE <span>LAW FIRM</span></span><p>Providing sophisticated legal counsel with integrity and dedication.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('practice')">Practice Areas</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Consultation</h4><ul><li><a onclick="showPage('contact')">Book a Meeting</a></li><li><a>+234 800 000 0000</a></li><li><a>info@cisselawfirm.com</a></li></ul></div>
+    <div class="footer-col"><h4>Office</h4><ul><li><a>Victoria Island, Lagos</a></li><li><a>Mon–Fri: 8am – 6pm</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Cisse Law Firm. All rights reserved.</p><p>Privacy Policy | Legal Disclaimer</p></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 4 — CONTACT
+═══════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="page-hero">
+    <div class="page-hero-pattern"></div>
+    <div class="page-hero-content">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h1 class="section-title">Let's Discuss <em>Your Matter</em></h1>
+      <p class="section-body">Your first consultation is complimentary. Tell us about your situation and we will connect you with the right attorney at Cisse Law Firm to guide you forward.</p>
+    </div>
+  </section>
+  <div class="contact-layout">
+    <div>
+      <div class="section-eyebrow">Our Details</div>
+      <h2 class="section-title">Reach <em>Us</em></h2>
+      <div class="contact-info-blocks">
+        <div class="contact-block"><div class="contact-block-label">Office Address</div><div class="contact-block-value">14 Adeola Odeku Street,<br>Victoria Island, Lagos, Nigeria</div></div>
+        <div class="contact-block"><div class="contact-block-label">Phone</div><div class="contact-block-value">+234 800 000 0000</div></div>
+        <div class="contact-block"><div class="contact-block-label">Email</div><div class="contact-block-value">info@cisselawfirm.com</div></div>
+        <div class="contact-block"><div class="contact-block-label">Office Hours</div><div class="contact-block-value">Monday – Friday: 8:00am – 6:00pm<br>Saturday: By appointment only</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-eyebrow">Free Consultation</div>
+      <h2 class="section-title" style="margin-bottom:36px">Send Us a <em>Message</em></h2>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Amadou"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Diallo"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 000 000 0000"></div>
+        <div class="form-group">
+          <label>Practice Area</label>
+          <select><option value="" disabled selected>Select a practice area</option><option>Corporate & Commercial Law</option><option>Civil & Commercial Litigation</option><option>Real Estate & Property Law</option><option>Family Law & Estates</option><option>Criminal Defense</option><option>Immigration & Nationality</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Brief Description of Your Matter</label><textarea placeholder="Please describe your legal matter in brief…"></textarea></div>
+        <button class="form-submit">Submit Inquiry</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand"><span class="nav-logo">CISSE <span>LAW FIRM</span></span><p>Providing sophisticated legal counsel with integrity and dedication.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('practice')">Practice Areas</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Practice Areas</h4><ul><li><a onclick="showPage('practice')">Corporate Law</a></li><li><a onclick="showPage('practice')">Litigation</a></li><li><a onclick="showPage('practice')">Real Estate</a></li><li><a onclick="showPage('practice')">Family Law</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a>+234 800 000 0000</a></li><li><a>info@cisselawfirm.com</a></li><li><a>Victoria Island, Lagos</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Cisse Law Firm. All rights reserved.</p><p>Privacy Policy | Legal Disclaimer</p></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════ -->
+<script>
+  /* ── Page navigation ── */
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    ['nav','mob'].forEach(prefix => {
+      const el = document.getElementById(`${prefix}-${name}`);
+      document.querySelectorAll(`#${prefix}-home,#${prefix}-about,#${prefix}-practice,#${prefix}-contact`)
+        .forEach(a => a.classList.remove('active'));
+      if (el) el.classList.add('active');
+    });
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Mobile menu ── */
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  document.addEventListener('click', e => {
+    const menu = document.getElementById('mobile-menu');
+    const burger = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) closeMenu();
+  });
+
+  /* ── Theme toggle ── */
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isNowLight = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isNowLight ? 'light' : 'dark');
+    updateLabels(isNowLight);
+    localStorage.setItem('cisse-theme', isNowLight ? 'light' : 'dark');
+  }
+  function updateLabels(isLight) {
+    const d = document.getElementById('theme-label');
+    const m = document.getElementById('mob-theme-label');
+    if (d) d.textContent = isLight ? 'Dark'      : 'Light';
+    if (m) m.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+  }
+
+  /* ── Restore saved theme ── */
+  (function() {
+    const saved = localStorage.getItem('cisse-theme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+      updateLabels(saved === 'light');
+    }
+  })();
+</script>
+</body>
+</html>
